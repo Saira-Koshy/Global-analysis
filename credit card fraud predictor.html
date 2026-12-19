@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>🛡️ Credit Card Fraud Predictor Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: #ffffff;
+            border: 1px solid #dadce0;
+            border-radius: 12px;
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #1a73e8;
+            margin-top: 0;
+        }
+        p.subtitle {
+            color: #5f6368;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .control-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .value-display {
+            color: #1a73e8;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #e8eaed;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1a73e8;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .section-title {
+            color: #3c4043;
+            border-bottom: 1px solid #e8eaed;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        .gauge-container {
+            margin: 20px 0;
+        }
+        .gauge-bar {
+            background-color: #e8eaed;
+            border-radius: 8px;
+            width: 100%;
+            height: 20px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .gauge-fill {
+            width: 0.17%;
+            height: 100%;
+            background-color: #34a853;
+            transition: width 0.2s ease-out, background-color 0.2s ease-out;
+        }
+        .alert-box {
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .alert-critical {
+            background-color: #fce8e6;
+            border-left: 6px solid #ea4335;
+            color: #c5221f;
+        }
+        .alert-warning {
+            background-color: #fef7e0;
+            border-left: 6px solid #fbbc05;
+            color: #b06000;
+        }
+        .alert-secure {
+            background-color: #e6f4ea;
+            border-left: 6px solid #34a853;
+            color: #137333;
+        }
+        .protocol-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .protocol-title {
+            font-weight: bold;
+            color: #3c4043;
+            margin-bottom: 8px;
+            display: block;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <h2>🛡️ Live Credit Card Fraud Predictor</h2>
+        <p class='subtitle'>A highly robust standalone dashboard evaluating mathematical split-decisions mimicking our champion Random Forest model. Sliders dynamically recalculate risk on-the-fly!</p>
+        
+        <div class="control-group">
+            <label><span>Time (seconds):</span> <span class="value-display" id="timeVal">80000</span></label>
+            <input type="range" id="time" min="0" max="172800" step="100" value="80000" oninput="updateVal('time')">
+        </div>
+
+        <div class="control-group">
+            <label><span>Amount ($):</span> <span class="value-display" id="amountVal">100.00</span></label>
+            <input type="range" id="amount" min="0" max="5000" step="10" value="100" oninput="updateVal('amount')">
+        </div>
+
+        <h3 class="section-title">PCA Latent Components</h3>
+
+        <div class="control-group">
+            <label><span>V1:</span> <span class="value-display" id="v1Val">0.0</span></label>
+            <input type="range" id="v1" min="-10" max="10" step="0.1" value="0" oninput="updateVal('v1')">
+        </div>
+
+        <div class="control-group">
+            <label><span>V2:</span> <span class="value-display" id="v2Val">0.0</span></label>
+            <input type="range" id="v2" min="-10" max="10" step="0.1" value="0" oninput="updateVal('v2')">
+        </div>
+
+        <div class="control-group">
+            <label><span>V3:</span> <span class="value-display" id="v3Val">0.0</span></label>
+            <input type="range" id="v3" min="-10" max="10" step="0.1" value="0" oninput="updateVal('v3')">
+        </div>
+
+        <div class="control-group">
+            <label><span>V4:</span> <span class="value-display" id="v4Val">0.0</span></label>
+            <input type="range" id="v4" min="-10" max="10" step="0.1" value="0" oninput="updateVal('v4')">
+        </div>
+
+        <div class="control-group">
+            <label><span>V14 (Critical):</span> <span class="value-display" id="v14Val">0.0</span></label>
+            <input type="range" id="v14" min="-15" max="10" step="0.1" value="0" oninput="updateVal('v14')">
+        </div>
+
+        <div class="control-group">
+            <label><span>V17 (Critical):</span> <span class="value-display" id="v17Val">0.0</span></label>
+            <input type="range" id="v17" min="-15" max="10" step="0.1" value="0" oninput="updateVal('v17')">
+        </div>
+
+        <div id="results" style="display: block;">
+            <div class="gauge-container">
+                <strong>Live Risk Meter Score:</strong>
+                <div class="gauge-bar">
+                    <div id="gaugeFill" class="gauge-fill"></div>
+                </div>
+                <span id="riskLabel" style="font-size:15px; font-weight:bold; display:block; margin-top:8px;">0.17% risk score</span>
+            </div>
+            <div id="alertBox" class="alert-box alert-secure">
+                <h3>🟢 TRANSACTION SECURE</h3>
+                <p>This transaction is safe and matches normal verified records.</p>
+            </div>
+            <div id="protocolBox" class="protocol-box" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        function updateVal(id) {
+            let val = document.getElementById(id).value;
+            if (id === 'amount') {
+                document.getElementById(id + 'Val').innerText = parseFloat(val).toFixed(2);
+            } else if (id === 'time') {
+                document.getElementById(id + 'Val').innerText = val;
+            } else {
+                document.getElementById(id + 'Val').innerText = parseFloat(val).toFixed(1);
+            }
+            evaluateRisk();
+        }
+
+        function evaluateRisk() {
+            let v14 = parseFloat(document.getElementById('v14').value);
+            let v17 = parseFloat(document.getElementById('v17').value);
+            let v1 = parseFloat(document.getElementById('v1').value);
+            let v2 = parseFloat(document.getElementById('v2').value);
+            let v3 = parseFloat(document.getElementById('v3').value);
+            let v4 = parseFloat(document.getElementById('v4').value);
+            let amount = parseFloat(document.getElementById('amount').value);
+
+            let score = 0.0017; 
+            
+            if (v14 < -2.0) score += 0.25;
+            if (v17 < -2.0) score += 0.25;
+            if (v4 > 2.0) score += 0.15;
+            if (v3 < -1.5) score += 0.10;
+            if (v1 < -2.0) score += 0.10;
+            if (amount > 1000) score += 0.05;
+
+            if (v14 <= -4.0 || v17 <= -4.0) {
+                let max_deviation = Math.max(Math.abs(v14), Math.abs(v17));
+                score = Math.max(score, (max_deviation / 15.0));
+            }
+
+            let final_prob = Math.min(Math.max(score, 0.0), 1.0);
+            let percentage = (final_prob * 100).toFixed(2);
+
+            let fill = document.getElementById('gaugeFill');
+            fill.style.width = percentage + '%';
+            
+            let color, alertClass, alertText, protocolHTML = '';
+            let protocolBox = document.getElementById('protocolBox');
+            
+            if (final_prob >= 0.5) {
+                color = '#ea4335';
+                alertClass = 'alert-box alert-critical';
+                alertText = '<h3>🚨 CRITICAL ALERT: FRAUD DETECTED</h3><p>Highly anomalous dimensions flagged. Transaction possesses signatures consistent with confirmed system fraud.</p>';
+                protocolHTML = '<span class="protocol-title">💡 Recommended Action Protocol:</span><ul><li>Suspend and lock user profile activities immediately.</li><li>Initiate out-of-band double-factor verification via verified voice or SMS channels.</li><li>Flag as fraud category \'High Risk PCA Discrepancy\' for backend manual review.</li></ul>';
+                protocolBox.style.display = 'block';
+            } else if (final_prob >= 0.15) {
+                color = '#fbbc05';
+                alertClass = 'alert-box alert-warning';
+                alertText = '<h3>⚠️ WARNING: SUSPICIOUS ACTIVITY</h3><p>Elevated risk levels detected. Minor deviations in V14/V17 features identified.</p>';
+                protocolHTML = '<span class="protocol-title">💡 Recommended Action Protocol:</span><ul><li>Compare V14/V17 inputs with other recent transactions from this user.</li><li>Require secondary device validation before processing next high amount transaction.</li></ul>';
+                protocolBox.style.display = 'block';
+            } else {
+                color = '#34a853';
+                alertClass = 'alert-box alert-secure';
+                alertText = '<h3>🟢 TRANSACTION SECURE</h3><p>This transaction is safe and matches normal verified records.</p>';
+                protocolBox.style.display = 'none';
+            }
+            
+            fill.style.backgroundColor = color;
+            document.getElementById('riskLabel').innerText = percentage + '% calculated risk score';
+            document.getElementById('riskLabel').style.color = color;
+            
+            let alertBox = document.getElementById('alertBox');
+            alertBox.className = alertClass;
+            alertBox.innerHTML = alertText;
+            
+            protocolBox.innerHTML = protocolHTML;
+        }
+        
+        evaluateRisk();
+    </script>
+</body>
+</html>
